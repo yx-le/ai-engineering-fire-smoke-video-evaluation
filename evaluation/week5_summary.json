@@ -1,0 +1,119 @@
+{
+  "evaluated_at_utc": "2026-12-20T11:04:46.351411+00:00",
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16,
+    "device": "cpu",
+    "offline_mode": true,
+    "measurement_boundary": "Single-image inference timed after warm-up; model load excluded from per-item latency; peak RAM measured per candidate in isolated subprocess via psutil peak_wset."
+  },
+  "eval_spec": "evaluation/week5_private_eval.json",
+  "eval_items_count": 10,
+  "candidates": {
+    "A": {
+      "candidate": "A",
+      "model_id": "pyronear/yolov11s",
+      "revision_sha": "de398b5192b2c1d5f8963aef56bf8df1f13c159e",
+      "license": "agpl-3.0",
+      "config_summary": "ultralytics YOLO CPU imgsz=640 conf_log=0.05 decision_thr=0.25",
+      "planned": 10,
+      "attempted": 10,
+      "completed": 10,
+      "scored": 10,
+      "execution_errors": 0,
+      "correct": 3,
+      "accuracy": 0.3,
+      "tp": 0,
+      "fn": 7,
+      "fp": 0,
+      "tn": 3,
+      "positive_recall": 0.0,
+      "negative_fpr": 0.0,
+      "by_category": {
+        "smoke_with_flame": {
+          "correct": 0,
+          "total": 2
+        },
+        "smoke_plume_only": {
+          "correct": 0,
+          "total": 3
+        },
+        "edge_or_offset_smoke": {
+          "correct": 0,
+          "total": 2
+        },
+        "derived_negative_confounder": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "median_latency_ms": 99.54,
+      "min_latency_ms": 92.83,
+      "max_latency_ms": 214.69,
+      "setup_and_warmup_s": 2.963,
+      "stream_frames_tested": 60,
+      "stream_elapsed_s": 6.747,
+      "projected_10min_clip_s": 33.73,
+      "peak_ram_mb": 481.99,
+      "h4_pass_le_2048mb": true,
+      "cost_api_usd": 0.0,
+      "tco_note": "Local CPU open-weight execution ($0 API charge; excludes student laptop energy, disk, setup & maintenance)."
+    },
+    "B": {
+      "candidate": "B",
+      "model_id": "openai/clip-vit-base-patch32",
+      "revision_sha": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "license": "mit",
+      "config_summary": "transformers CLIP CPU prompts=2pos_vs_2neg decision_thr=0.5",
+      "planned": 10,
+      "attempted": 10,
+      "completed": 10,
+      "scored": 10,
+      "execution_errors": 0,
+      "correct": 8,
+      "accuracy": 0.8,
+      "tp": 5,
+      "fn": 2,
+      "fp": 0,
+      "tn": 3,
+      "positive_recall": 0.7143,
+      "negative_fpr": 0.0,
+      "by_category": {
+        "smoke_with_flame": {
+          "correct": 2,
+          "total": 2
+        },
+        "smoke_plume_only": {
+          "correct": 3,
+          "total": 3
+        },
+        "edge_or_offset_smoke": {
+          "correct": 0,
+          "total": 2
+        },
+        "derived_negative_confounder": {
+          "correct": 3,
+          "total": 3
+        }
+      },
+      "median_latency_ms": 157.47,
+      "min_latency_ms": 143.0,
+      "max_latency_ms": 206.73,
+      "setup_and_warmup_s": 1.253,
+      "stream_frames_tested": 60,
+      "stream_elapsed_s": 8.843,
+      "projected_10min_clip_s": 44.22,
+      "peak_ram_mb": 917.61,
+      "h4_pass_le_2048mb": true,
+      "cost_api_usd": 0.0,
+      "tco_note": "Local CPU open-weight execution ($0 API charge; excludes student laptop energy, disk, setup & maintenance)."
+    },
+    "C": {
+      "candidate": "C",
+      "model_id": "gpt-4o-mini",
+      "status": "Not Tested",
+      "reason": "Rejected at Part A hard filters (H1: cloud-only unpinned endpoint; H3: paid API key + external frame upload with corpus privacy N.V.)."
+    }
+  }
+}

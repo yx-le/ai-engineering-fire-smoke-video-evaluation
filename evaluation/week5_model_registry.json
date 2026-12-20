@@ -1,0 +1,39 @@
+{
+  "checked_date_utc": "2026-12-20T09:10:42.591847+00:00",
+  "candidates": {
+    "A": {
+      "model_id": "pyronear/yolov11s",
+      "revision_sha": "de398b5192b2c1d5f8963aef56bf8df1f13c159e",
+      "weights_file": "best.pt",
+      "cached_path": "<HF cache snapshot: pyronear/yolov11s@de398b51>",
+      "repo_files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md",
+        "best.pt",
+        "manifest.yaml",
+        "ncnn_cpu.tar.gz",
+        "onnx_cpu.tar.gz"
+      ],
+      "weights_bytes": 19225626,
+      "license": "agpl-3.0",
+      "source_url": "https://huggingface.co/pyronear/yolov11s",
+      "checked_date_utc": "2026-12-20T09:10:42.591847+00:00"
+    },
+    "B": {
+      "model_id": "openai/clip-vit-base-patch32",
+      "revision_sha": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "cached_path": "<HF cache snapshot: openai/clip-vit-base-patch32@3d74acf9>",
+      "downloaded_patterns": [
+        "*.json",
+        "*.txt",
+        "pytorch_model.bin"
+      ],
+      "total_bytes": 608863580,
+      "license": "mit",
+      "source_url": "https://huggingface.co/openai/clip-vit-base-patch32",
+      "checked_date_utc": "2026-12-20T09:10:42.591847+00:00"
+    }
+  },
+  "note": "Local absolute cache paths removed; weights are re-downloadable from the pinned revision_sha on Hugging Face Hub."
+}

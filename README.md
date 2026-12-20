@@ -2,7 +2,7 @@
 
 > A proposed offline evaluation tool for reviewing how video-based fire and smoke detectors behave across public research clips and difficult scenes.
 
-**Status** — Week 3 video preparation pipeline complete. Detector implementation and evaluation are future project work.
+**Status** — Week 5 model selection complete. Candidate B (`openai/clip-vit-base-patch32`, `MIT`, rev `3d74acf9`) is provisionally selected for V1 offline pipeline integration pending Topic 8 independent negative and event-level validation.
 
 ## Problem Statement
 
@@ -84,6 +84,7 @@ Use a manually checked, video-level split to avoid placing near-identical neighb
 | W2 | Requirements, evaluation criteria, architecture | docs/week2_*.md, architecture PNG and Draw.io source | Complete in GitHub |
 | W3 | Data source selection, preparation, and pipeline | Inventory + executed Colab notebook + pipeline artifacts | Parts A, B, and C executed; video pipeline repeatability passed; artifacts and docs synced |
 | W4 | Data quality, bias, and governance | [Quality report](docs/week4_data_quality_report.md) | GO WITH CONDITIONS for pipeline integration |
+| W5 | Model selection (Build/Buy/Adopt/Adapt & mini evaluation) | [Model selection decision record](docs/week5_model_selection_decision_record.md) + eval artefacts | Candidate B (`openai/clip-vit-base-patch32`, `MIT`) selected for V1 offline integration; Candidate A alternative; Candidate C rejected |
 
 ## Week 3 evidence
 
@@ -109,6 +110,12 @@ Use the [reviewed frame index](data/quality_v1/video/frame_manifest_clean.csv) a
 
 The [executed notebook](notebooks/week4_quality.ipynb) documents validation and coverage. The [quality report](docs/week4_data_quality_report.md) records the conditions for using this subset in later evaluation.
 
+## Week 5 model selection evidence
+
+- **Decision record (MSDR v1.0):** [Model selection decision record](docs/week5_model_selection_decision_record.md) — selects Candidate B (`openai/clip-vit-base-patch32`, commit `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`, `MIT`) for V1 offline integration (`8/10` accuracy, `917.61 MB` peak RAM, `H4` PASS). Candidate A (`pyronear/yolov11s`, `de398b51`, `AGPL-3.0`) is retained as the localization-capable alternative (`3/10`, `481.99 MB`, `H4` PASS). Candidate C (`gpt-4o-mini`) is rejected at hard filters (`H1`, `H3`; `Not Tested`).
+- **Evaluation artefacts:** [Model registry](evaluation/week5_model_registry.json) · [Private mini eval set (v1.0)](evaluation/week5_private_eval.json) · [Results CSV](evaluation/week5_evaluation_results.csv) · [Summary JSON](evaluation/week5_summary.json) · [Offline eval runner](src/week5_eval_runner.py) · [Notebook](notebooks/week5_model_selection.ipynb)
+- **Unresolved Topic 4 / Topic 8 actions:** Add independent reviewed negative clips (the Week 5 `E08`–`E10` sub-crops under `evaluation/derived_negatives/` are smoke-free confounder probes only, not full negative clips), verify source annotations and publisher errata, add event-level timestamps for temporal scoring, and keep related frames grouped by clip/incident when splitting data.
+
 ## Repository Structure
 
 ```text
@@ -129,6 +136,11 @@ docs/
   week3_partC_manual_steps.md
   week3_pipeline_diagram.drawio
   week3_pipeline_diagram.png
+  week4_data_quality_report.md
+  week4_validation_failures.csv
+  week4_duplicate_review.csv
+  week4_coverage_by_source.png
+  week5_model_selection_decision_record.md
   group_evidence/
     README.md
     evidence/
@@ -143,13 +155,25 @@ data/
       evo_11_frames.zip
       frame_manifest.csv
       pipeline_manifest.json
+  quality_v1/
+    video/
+      frame_manifest_clean.csv
+      prepared_frames_clean.jsonl
 src/
   .gitkeep
+  week5_eval_runner.py
 notebooks/
   week3_pipeline.ipynb
+  week4_quality.ipynb
+  week5_model_selection.ipynb
   .gitkeep
 evaluation/
   .gitkeep
+  derived_negatives/
+  week5_model_registry.json
+  week5_private_eval.json
+  week5_evaluation_results.csv
+  week5_summary.json
 prompts/
   .gitkeep
 ```
