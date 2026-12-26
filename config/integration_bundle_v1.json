@@ -1,0 +1,69 @@
+{
+  "bundle_id": "firesmoke-integration-bundle-v1",
+  "bundle_version": "1.0.0",
+  "created_date": "2026-12-26",
+  "owner": "Le Yong Xiang (A24AI0045)",
+  "change_reason": "Initial Topic 6 reusable offline AI service integrating promoted V2_tiled_2x2_maxpool with Pydantic v2 contract and input/output guardrails.",
+  "model": {
+    "model_id": "openai/clip-vit-base-patch32",
+    "revision_sha": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "license": "mit",
+    "access_path": "local_offline_cpu_transformers",
+    "msdr_link": "docs/week5_model_selection_decision_record.md",
+    "msdr_status": "Provisional \u2014 V1 offline integration"
+  },
+  "promoted_configuration": {
+    "config_id": "V2_tiled_2x2_maxpool",
+    "config_file": "config/integration_configs_v1.json",
+    "input_policy_id": "input-policy-v1",
+    "input_policy_file": "config/input_policy_v1.json",
+    "prompt_policy": "N/A \u2014 non-LLM CLIP vision encoder with fixed class text labels"
+  },
+  "schema_and_controls": {
+    "schema_id": "frame-detection-result-v1",
+    "schema_version": "1.0.0",
+    "schema_file": "config/output_schema_v1.json",
+    "guardrail_policy_id": "guardrail-policy-v1",
+    "guardrail_policy_file": "config/guardrail_policy_v1.json"
+  },
+  "data_and_evaluation": {
+    "audited_manifest": "data/pipeline_v1/video/pipeline_manifest.json",
+    "reviewed_frame_index": "data/quality_v1/video/frame_manifest_clean.csv",
+    "data_gate": "GO WITH CONDITIONS",
+    "topic5_eval_set": "evaluation/week5_private_eval.json",
+    "topic5_eval_sha256": "c8a3b67a1c6227bf604475e94ec8975cc16e5d8f112b95f42d69711edb557860",
+    "comparison_results": "evaluation/week6_configuration_comparison.csv",
+    "security_results": "evaluation/week6_security_tests.csv",
+    "integration_results": "evaluation/week6_integration_results.csv"
+  },
+  "service_and_dependencies": {
+    "service_module": "src/ai_service.py",
+    "service_entry_points": [
+      "predict_ai_service",
+      "integrated_service"
+    ],
+    "service_sha256": "c38fe06ac0e12d602dace5037d704ab4845b4e90503ffaf88f255308704d7089",
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dependencies": {
+      "torch": "2.9.1+cpu",
+      "transformers": "4.52.4",
+      "pydantic": "2.13.0",
+      "Pillow": "11.3.0",
+      "psutil": "6.1.1"
+    }
+  },
+  "file_sha256": {
+    "src/ai_service.py": "c38fe06ac0e12d602dace5037d704ab4845b4e90503ffaf88f255308704d7089",
+    "config/input_policy_v1.json": "e4a55546ab681a7c7c7c65e480a1bb9051d452549e193b9f43b018eef65d8bc4",
+    "config/integration_configs_v1.json": "3eec1c69c8f38ffb31b9777793b73f703d170926a62b76ad0532986a97a64529",
+    "config/output_schema_v1.json": "7c375d7d03f1b49f14016f40e78ce42575e2bd6255b8bc1cd8af9b3199b89963",
+    "config/guardrail_policy_v1.json": "4a76b851ba8e449b8a3538925276cc1f8a8df090967d0525080af7d976fe0457",
+    "evaluation/week5_private_eval.json": "c8a3b67a1c6227bf604475e94ec8975cc16e5d8f112b95f42d69711edb557860",
+    "evaluation/week6_configuration_comparison.csv": "57b0b0896be6952fb227bfbc9d8e012c536831940bff37d6962dd1d988c46d1a",
+    "evaluation/week6_security_tests.csv": "e09245b32b8772bc1c9d03105fddf5bf1b7da2a0a4e68e9c18194bc37cd0dca2",
+    "evaluation/week6_integration_results.csv": "dff33c4913a389cfb0e0e045e4e8db29c04c7ae42793b8528d3857bdf29b2d5d",
+    "data/pipeline_v1/video/pipeline_manifest.json": "0c49bddb35aa6807b1dc349111b95cee32b47b7e432580959e88cb3f43b35d57",
+    "data/quality_v1/video/frame_manifest_clean.csv": "33c96c469315b5bff4fab013919ae5912276f5d29ec1afce5650c4c0d73ffa8f"
+  }
+}

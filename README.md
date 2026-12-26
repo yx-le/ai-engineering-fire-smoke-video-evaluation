@@ -2,7 +2,7 @@
 
 > A proposed offline evaluation tool for reviewing how video-based fire and smoke detectors behave across public research clips and difficult scenes.
 
-**Status** — Week 5 model selection complete. Candidate B (`openai/clip-vit-base-patch32`, `MIT`, rev `3d74acf9`) is provisionally selected for V1 offline pipeline integration pending Topic 8 independent negative and event-level validation.
+**Status** — Week 6 AI integration complete (`src/ai_service.py` v1.0.0 binding `openai/clip-vit-base-patch32` with promoted `V2_tiled_2x2_maxpool`, Pydantic v2 validation, and input/output guardrails). Formal system evaluation on independent negative clips and event-level timestamps remains future Topic 8 work.
 
 ## Problem Statement
 
@@ -85,6 +85,7 @@ Use a manually checked, video-level split to avoid placing near-identical neighb
 | W3 | Data source selection, preparation, and pipeline | Inventory + executed Colab notebook + pipeline artifacts | Parts A, B, and C executed; video pipeline repeatability passed; artifacts and docs synced |
 | W4 | Data quality, bias, and governance | [Quality report](docs/week4_data_quality_report.md) | GO WITH CONDITIONS for pipeline integration |
 | W5 | Model selection (Build/Buy/Adopt/Adapt & mini evaluation) | [Model selection decision record](docs/week5_model_selection_decision_record.md) + eval artefacts | Candidate B (`openai/clip-vit-base-patch32`, `MIT`) selected for V1 offline integration; Candidate A alternative; Candidate C rejected |
+| W6 | AI integration (configs, schema, guardrails, security & service) | [Integration report](docs/week6_integration_report.md) + [ai_service.py](src/ai_service.py) + [bundle](config/integration_bundle_v1.json) | Complete: `V2_tiled_2x2_maxpool` promoted (`9/10`, `0` FP); `6/6` schema tests; `6/6` security tests (`0/4` violations, `0/2` false refusals) |
 
 ## Week 3 evidence
 
@@ -116,6 +117,16 @@ The [executed notebook](notebooks/week4_quality.ipynb) documents validation and 
 - **Evaluation artefacts:** [Model registry](evaluation/week5_model_registry.json) · [Private mini eval set (v1.0)](evaluation/week5_private_eval.json) · [Results CSV](evaluation/week5_evaluation_results.csv) · [Summary JSON](evaluation/week5_summary.json) · [Offline eval runner](src/week5_eval_runner.py) · [Notebook](notebooks/week5_model_selection.ipynb)
 - **Unresolved Topic 4 / Topic 8 actions:** Add independent reviewed negative clips (the Week 5 `E08`–`E10` sub-crops under `evaluation/derived_negatives/` are smoke-free confounder probes only, not full negative clips), verify source annotations and publisher errata, add event-level timestamps for temporal scoring, and keep related frames grouped by clip/incident when splitting data.
 
+## Topic 6 — AI integration
+
+- **Model / configuration:** `openai/clip-vit-base-patch32` (`3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`, `MIT`, local offline CPU) + promoted **`V2_tiled_2x2_maxpool`** ([integration_configs_v1.json](config/integration_configs_v1.json))
+- **Service:** [src/ai_service.py](src/ai_service.py) (`predict_ai_service` / `integrated_service`, v1.0.0) with [version bundle](config/integration_bundle_v1.json)
+- **Policies & schema:** [input_policy_v1.json](config/input_policy_v1.json) · [output_schema_v1.json](config/output_schema_v1.json) · [guardrail_policy_v1.json](config/guardrail_policy_v1.json)
+- **Report:** [Integration report](docs/week6_integration_report.md)
+- **Evidence:** [30-case config comparison CSV](evaluation/week6_configuration_comparison.csv) · [Security tests CSV](evaluation/week6_security_tests.csv) · [16-case integration CSV](evaluation/week6_integration_results.csv) · [Notebook](notebooks/week6_ai_integration.ipynb)
+- **Status / limitations:** `9/10` integrated baseline (`0` errors, `0/3` clean-crop FP, `1/2` edge recovered via `E06`), `6/6` schema checks, `6/6` security checks (`0/4` violations, `0/2` false refusals, `0/6` leakage). Not production-ready or safety-certified (`RAI-01`); `E01`–`E10` is reused development evidence without independent negative clips or event-level timestamps.
+- **Next milestone (Showcase / Topic 8):** Build the `ADR-02` temporal matcher and CLI batch evaluator, add independent negative clips and event-level timestamps, and evaluate `2x2` tiling on expanded clips before any formal benchmark claims (Topic 7 RAG/agentic retrieval is `N/A` for this non-LLM vision detector).
+
 ## Repository Structure
 
 ```text
@@ -141,12 +152,19 @@ docs/
   week4_duplicate_review.csv
   week4_coverage_by_source.png
   week5_model_selection_decision_record.md
+  week6_integration_report.md
   group_evidence/
     README.md
     evidence/
     part_b/
       week1_system_map.drawio
       week1_system_map_notes.md
+config/
+  input_policy_v1.json
+  integration_configs_v1.json
+  output_schema_v1.json
+  guardrail_policy_v1.json
+  integration_bundle_v1.json
 data/
   .gitkeep
   pipeline_v1/
@@ -162,10 +180,15 @@ data/
 src/
   .gitkeep
   week5_eval_runner.py
+  week6_partA_runner.py
+  week6_partB_security.py
+  week6_partC_integrate.py
+  ai_service.py
 notebooks/
   week3_pipeline.ipynb
   week4_quality.ipynb
   week5_model_selection.ipynb
+  week6_ai_integration.ipynb
   .gitkeep
 evaluation/
   .gitkeep
@@ -174,11 +197,14 @@ evaluation/
   week5_private_eval.json
   week5_evaluation_results.csv
   week5_summary.json
+  week6_configuration_comparison.csv
+  week6_partA_summary.json
+  week6_security_tests.csv
+  week6_partB_summary.json
+  week6_integration_results.csv
+  week6_partC_summary.json
 prompts/
   .gitkeep
 ```
 
 The Week 3 Part C outputs contain prepared frames and provenance metadata only. Raw videos remain outside the repository; follow the source dataset's access and redistribution terms.
-
-
-

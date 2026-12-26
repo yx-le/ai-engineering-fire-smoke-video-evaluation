@@ -1,0 +1,34 @@
+{
+  "schema_id": "frame-detection-result-v1",
+  "version": "1.0.0",
+  "created_date": "2026-12-26",
+  "model_class": "FrameDetectionResult (Pydantic v2)",
+  "source_module": "src/week6_partA_runner.py",
+  "fields": {
+    "schema_version": { "type": "str", "required": true, "default": "1.0.0" },
+    "clip_id": { "type": "str", "required": true, "min_length": 1 },
+    "frame_ref": { "type": "str", "required": true, "min_length": 1 },
+    "timestamp_ms": { "type": "int", "required": true, "ge": 0 },
+    "predicted_label": { "type": "Literal['smoke_or_fire', 'no_smoke']", "required": true },
+    "smoke_probability": { "type": "float", "required": true, "ge": 0.0, "le": 1.0, "finite": true },
+    "views_evaluated": { "type": "int", "required": true, "ge": 1 },
+    "scene_condition": { "type": "str", "required": true, "default_on_missing": "unknown" },
+    "needs_review": { "type": "bool", "required": true },
+    "status": { "type": "Literal['PREDICTED', 'REVIEW', 'REFUSED', 'ERROR']", "required": true },
+    "research_disclaimer": { "type": "str", "required": true, "must_contain": "RAI-01" }
+  },
+  "conditional_rules": [
+    "If status == 'REVIEW', needs_review must be true.",
+    "If status == 'PREDICTED', needs_review must be false.",
+    "If scene_condition is empty or missing in input payload, it defaults to 'unknown' (RAI-04).",
+    "smoke_probability must be finite and within [0.0, 1.0]."
+  ],
+  "invalid_schema_handling": {
+    "on_validation_error": "Return action='REVIEW', execution_status='ERROR', result=None; suppress unchecked raw output; no unbounded retry."
+  },
+  "downstream_action_mapping": {
+    "ALLOW": "Forward validated FrameDetectionResult to ADR-02 temporal matcher and report layer.",
+    "REVIEW": "Hold result for manual student researcher inspection; do not count as automated prediction.",
+    "REFUSE": "Stop pre-model (model_called=False); log safe block reason without forwarding raw payload."
+  }
+}

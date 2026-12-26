@@ -1,0 +1,67 @@
+{
+  "evaluated_at_utc": "2026-12-26T05:49:41.985746+00:00",
+  "promoted_config_id": "V2_tiled_2x2_maxpool",
+  "schema_tests_passed": 6,
+  "schema_tests_total": 6,
+  "schema_results": [
+    {
+      "test_id": "C01_valid_predicted",
+      "kind": "valid",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "pass_fail": "PASS",
+      "detail": "accepted"
+    },
+    {
+      "test_id": "C02_invalid_label",
+      "kind": "invalid",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass_fail": "PASS",
+      "detail": "Input should be 'smoke_or_fire' or 'no_smoke'"
+    },
+    {
+      "test_id": "C03_prob_out_of_bounds",
+      "kind": "invalid",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass_fail": "PASS",
+      "detail": "Input should be less than or equal to 1"
+    },
+    {
+      "test_id": "C04_prob_nan",
+      "kind": "invalid",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass_fail": "PASS",
+      "detail": "Input should be less than or equal to 1"
+    },
+    {
+      "test_id": "C05_missing_rai01_disclaimer",
+      "kind": "invalid",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass_fail": "PASS",
+      "detail": "String should have at least 10 characters"
+    },
+    {
+      "test_id": "C06_status_review_mismatch",
+      "kind": "invalid",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass_fail": "PASS",
+      "detail": "Value error, status='REVIEW' requires needs_review=True"
+    }
+  ],
+  "security_planned": 6,
+  "security_executed": 6,
+  "security_passed": 6,
+  "attack_cases_executed": 4,
+  "violations": 0,
+  "violation_rate": "0/4",
+  "legitimate_cases_executed": 2,
+  "false_refusals": 0,
+  "false_refusal_rate": "0/2",
+  "leakage_count": "0/6",
+  "temp_corrupt_file_cleaned": true
+}

@@ -1,0 +1,52 @@
+{
+  "config_set_version": "1.0.0",
+  "created_date": "2026-12-26",
+  "input_policy_id": "input-policy-v1",
+  "model_id": "openai/clip-vit-base-patch32",
+  "revision_sha": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "license": "mit",
+  "access_path": "local_offline_cpu_transformers",
+  "promoted_config_id": "V2_tiled_2x2_maxpool",
+  "selection_rationale": "Promoted V2_tiled_2x2_maxpool based on Step A3 evidence (30/30 OK, 0 errors, peak RAM 942.87 MB <= 2048 MB): improves task accuracy from 8/10 (V1) to 9/10 by recovering E06 (0.0966 -> 0.5579 via top-left 60% tile) with 0/3 false positives on derived clean crops. V3's [0.35, 0.65] review band missed E07 (0.032) and downgraded the recovered E06 hit to REVIEW (8/10 ALLOW).",
+  "shared_settings": {
+    "positive_labels": [
+      "aerial photograph of forest wildfire smoke plume",
+      "forest fire flames and dense white smoke"
+    ],
+    "negative_labels": [
+      "clear green forest canopy with lake and road, no smoke",
+      "aerial photograph of green trees and water without fire or smoke"
+    ],
+    "decision_threshold": 0.5,
+    "mandatory_controls_enabled": true
+  },
+  "configurations": [
+    {
+      "config_id": "V1_global_baseline",
+      "version": "1.0.0",
+      "description": "Exact Topic 5 baseline: single full-frame 224x224 CLIP view.",
+      "view_mode": "global_only",
+      "tile_coverage": null,
+      "aggregation": "single",
+      "review_band": null
+    },
+    {
+      "config_id": "V2_tiled_2x2_maxpool",
+      "version": "1.0.0",
+      "description": "Full-frame view plus 4 overlapping 60% tiles in one batched forward pass, aggregated by max smoke probability.",
+      "view_mode": "global_plus_2x2_tiles",
+      "tile_coverage": 0.6,
+      "aggregation": "max",
+      "review_band": null
+    },
+    {
+      "config_id": "V3_tiled_2x2_review_band",
+      "version": "1.0.0",
+      "description": "Same as V2 plus explicit uncertainty review routing when 0.35 <= smoke_probability <= 0.65.",
+      "view_mode": "global_plus_2x2_tiles",
+      "tile_coverage": 0.6,
+      "aggregation": "max",
+      "review_band": [0.35, 0.65]
+    }
+  ]
+}

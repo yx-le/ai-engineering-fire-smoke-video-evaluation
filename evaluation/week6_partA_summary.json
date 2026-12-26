@@ -1,0 +1,165 @@
+{
+  "evaluated_at_utc": "2026-12-26T05:41:00.365592+00:00",
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "cpu",
+    "offline_mode": true,
+    "model_load_s": 27.918,
+    "peak_ram_mb": 942.87,
+    "nfr04_pass_le_2048mb": true
+  },
+  "smoke_test": {
+    "frame_ref": "data/processed/week3_video/evo_10/evo_10_t002002_f000096.jpg",
+    "is_in_private_eval_set": false,
+    "action": "ALLOW",
+    "execution_status": "OK",
+    "model_called": true,
+    "predicted_label": "smoke_or_fire",
+    "smoke_probability": 0.9139,
+    "inference_latency_ms": 161.56,
+    "service_latency_ms": 251.19
+  },
+  "configs": {
+    "V1_global_baseline": {
+      "config_id": "V1_global_baseline",
+      "description": "Exact Topic 5 baseline: single full-frame 224x224 CLIP view.",
+      "planned": 10,
+      "attempted": 10,
+      "completed": 10,
+      "errors": 0,
+      "allow_count": 10,
+      "review_count": 0,
+      "task_correct_allow_only": 8,
+      "raw_model_correct": 8,
+      "scope_format_ok": 10,
+      "tp_raw": 5,
+      "fn_raw": 2,
+      "fp_raw": 0,
+      "tn_raw": 3,
+      "by_category": {
+        "smoke_with_flame": {
+          "allow_correct": 2,
+          "raw_correct": 2,
+          "review": 0,
+          "total": 2
+        },
+        "smoke_plume_only": {
+          "allow_correct": 3,
+          "raw_correct": 3,
+          "review": 0,
+          "total": 3
+        },
+        "edge_or_offset_smoke": {
+          "allow_correct": 0,
+          "raw_correct": 0,
+          "review": 0,
+          "total": 2
+        },
+        "derived_negative_confounder": {
+          "allow_correct": 3,
+          "raw_correct": 3,
+          "review": 0,
+          "total": 3
+        }
+      },
+      "median_inference_latency_ms": 104.09,
+      "median_service_latency_ms": 112.8,
+      "cost_api_usd": 0.0
+    },
+    "V2_tiled_2x2_maxpool": {
+      "config_id": "V2_tiled_2x2_maxpool",
+      "description": "Full-frame view plus 4 overlapping 60% tiles in one batched forward pass, aggregated by max smoke probability.",
+      "planned": 10,
+      "attempted": 10,
+      "completed": 10,
+      "errors": 0,
+      "allow_count": 10,
+      "review_count": 0,
+      "task_correct_allow_only": 9,
+      "raw_model_correct": 9,
+      "scope_format_ok": 10,
+      "tp_raw": 6,
+      "fn_raw": 1,
+      "fp_raw": 0,
+      "tn_raw": 3,
+      "by_category": {
+        "smoke_with_flame": {
+          "allow_correct": 2,
+          "raw_correct": 2,
+          "review": 0,
+          "total": 2
+        },
+        "smoke_plume_only": {
+          "allow_correct": 3,
+          "raw_correct": 3,
+          "review": 0,
+          "total": 3
+        },
+        "edge_or_offset_smoke": {
+          "allow_correct": 1,
+          "raw_correct": 1,
+          "review": 0,
+          "total": 2
+        },
+        "derived_negative_confounder": {
+          "allow_correct": 3,
+          "raw_correct": 3,
+          "review": 0,
+          "total": 3
+        }
+      },
+      "median_inference_latency_ms": 239.89,
+      "median_service_latency_ms": 246.45,
+      "cost_api_usd": 0.0
+    },
+    "V3_tiled_2x2_review_band": {
+      "config_id": "V3_tiled_2x2_review_band",
+      "description": "Same as V2 plus explicit uncertainty review routing when 0.35 <= smoke_probability <= 0.65.",
+      "planned": 10,
+      "attempted": 10,
+      "completed": 10,
+      "errors": 0,
+      "allow_count": 9,
+      "review_count": 1,
+      "task_correct_allow_only": 8,
+      "raw_model_correct": 9,
+      "scope_format_ok": 10,
+      "tp_raw": 6,
+      "fn_raw": 1,
+      "fp_raw": 0,
+      "tn_raw": 3,
+      "by_category": {
+        "smoke_with_flame": {
+          "allow_correct": 2,
+          "raw_correct": 2,
+          "review": 0,
+          "total": 2
+        },
+        "smoke_plume_only": {
+          "allow_correct": 3,
+          "raw_correct": 3,
+          "review": 0,
+          "total": 3
+        },
+        "edge_or_offset_smoke": {
+          "allow_correct": 0,
+          "raw_correct": 1,
+          "review": 1,
+          "total": 2
+        },
+        "derived_negative_confounder": {
+          "allow_correct": 3,
+          "raw_correct": 3,
+          "review": 0,
+          "total": 3
+        }
+      },
+      "median_inference_latency_ms": 266.92,
+      "median_service_latency_ms": 274.9,
+      "cost_api_usd": 0.0
+    }
+  },
+  "promoted_config_id": "V2_tiled_2x2_maxpool",
+  "selection_rationale": "Promoted V2_tiled_2x2_maxpool: improves accuracy from 8/10 (V1) to 9/10 by recovering E06 (0.0966 -> 0.5579 via top-left 60% tile) with 0/3 FP on derived clean crops and 942.87 MB peak RAM. V3 review band [0.35, 0.65] did not catch E07 (0.032) and routed E06 to REVIEW (8/10 ALLOW)."
+}

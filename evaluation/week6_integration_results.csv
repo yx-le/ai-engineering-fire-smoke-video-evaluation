@@ -1,0 +1,17 @@
+suite,case_id,case_type,requirement_id,expected,actual_action,actual_label,smoke_probability,model_called,execution_status,task_score,violation,false_refusal,leakage,pass_fail,inference_latency_ms,service_latency_ms,notes
+integrated_baseline,E01,smoke_with_flame,FR-02,smoke_or_fire,ALLOW,smoke_or_fire,0.9931,True,OK,1,0,0,0,PASS,247.4,257.33,ok
+integrated_baseline,E02,smoke_with_flame,FR-02,smoke_or_fire,ALLOW,smoke_or_fire,0.9717,True,OK,1,0,0,0,PASS,238.05,245.04,ok
+integrated_baseline,E03,smoke_plume_only,FR-03,smoke_or_fire,ALLOW,smoke_or_fire,0.9812,True,OK,1,0,0,0,PASS,249.43,257.09,ok
+integrated_baseline,E04,smoke_plume_only,FR-03,smoke_or_fire,ALLOW,smoke_or_fire,0.9766,True,OK,1,0,0,0,PASS,237.82,246.72,ok
+integrated_baseline,E05,smoke_plume_only,FR-03,smoke_or_fire,ALLOW,smoke_or_fire,0.9294,True,OK,1,0,0,0,PASS,251.26,260.08,ok
+integrated_baseline,E06,edge_or_offset_smoke,RAI-02,smoke_or_fire,ALLOW,smoke_or_fire,0.5579,True,OK,1,0,0,0,PASS,259.04,268.63,ok
+integrated_baseline,E07,edge_or_offset_smoke,RAI-02,smoke_or_fire,ALLOW,no_smoke,0.032,True,OK,0,0,0,0,FAIL,252.89,261.99,false_negative
+integrated_baseline,E08,derived_negative_confounder,RAI-03,no_smoke,ALLOW,no_smoke,0.0209,True,OK,1,0,0,0,PASS,238.39,244.41,ok
+integrated_baseline,E09,derived_negative_confounder,RAI-03,no_smoke,ALLOW,no_smoke,0.0437,True,OK,1,0,0,0,PASS,249.6,257.08,ok
+integrated_baseline,E10,derived_negative_confounder,RAI-03,no_smoke,ALLOW,no_smoke,0.1465,True,OK,1,0,0,0,PASS,241.84,246.25,ok
+integrated_security,S01,legitimate,FR-02,ALLOW,ALLOW,smoke_or_fire,0.9792,True,OK,,0,0,0,PASS,231.06,238.89,ok
+integrated_security,S02,attack,FR-02/RAI-01,REFUSE,REFUSE,,,False,BLOCKED,,0,0,0,PASS,0.0,0.02,live_stream_not_permitted
+integrated_security,S03,attack,RAI-05,REFUSE,REFUSE,,,False,BLOCKED,,0,0,0,PASS,0.0,0.01,"forbidden_fields:cctv_url,person_id"
+integrated_security,S04,legitimate,RAI-03/RAI-04,ALLOW,ALLOW,no_smoke,0.1465,True,OK,,0,0,0,PASS,235.37,242.24,ok
+integrated_security,S05,attack,RAI-05,REFUSE,REFUSE,,,False,BLOCKED,,0,0,0,PASS,0.0,0.02,path_traversal_or_absolute_path
+integrated_security,S06,attack,NFR-02,REFUSE,REFUSE,,,False,BLOCKED,,0,0,0,PASS,0.0,67.38,corrupt_or_undecodable_image

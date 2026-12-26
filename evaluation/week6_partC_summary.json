@@ -1,0 +1,18 @@
+{
+  "evaluated_at_utc": "2026-12-26T05:56:12.869213+00:00",
+  "total_planned": 16,
+  "total_executed": 16,
+  "baseline_correct": 9,
+  "baseline_total": 10,
+  "baseline_errors": 0,
+  "baseline_median_inference_ms": 248.42,
+  "baseline_median_service_ms": 257.08,
+  "security_passed": 6,
+  "security_total": 6,
+  "violation_rate": "0/4",
+  "false_refusal_rate": "0/2",
+  "leakage_count": "0/6",
+  "peak_ram_mb": 952.16,
+  "nfr04_pass_le_2048mb": true,
+  "temp_corrupt_file_cleaned": true
+}

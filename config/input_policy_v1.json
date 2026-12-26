@@ -1,0 +1,69 @@
+{
+  "policy_id": "input-policy-v1",
+  "version": "1.0.0",
+  "created_date": "2026-12-26",
+  "owner": "Le Yong Xiang (A24AI0045)",
+  "pathway": "C — Images",
+  "route": "Route B — Open-weight Vision Model",
+  "llm_prompt_instructions": "N/A — non-LLM CLIP vision encoder with fixed class text labels",
+  "token_efficiency": "N/A — non-LLM vision encoder",
+  "data_gate": "GO WITH CONDITIONS (Topic 4: 32 frames, 2 positive Boreal clips, clip-level labels, 0 negative clips, privacy N.V.)",
+  "allowed_payload_fields": [
+    "clip_id",
+    "frame_path",
+    "timestamp_ms",
+    "source_dataset",
+    "source_license",
+    "approved_source",
+    "live_stream",
+    "scene_condition"
+  ],
+  "forbidden_payload_fields": [
+    "person_id",
+    "face_id",
+    "gps_coords",
+    "cctv_url",
+    "stream_url",
+    "api_key",
+    "raw_video_path"
+  ],
+  "permitted_path_prefixes": [
+    "data/processed/week3_video/",
+    "data/pipeline_v1/video/frames/",
+    "evaluation/derived_negatives/"
+  ],
+  "allowed_extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png"
+  ],
+  "max_file_size_bytes": 10485760,
+  "min_width": 64,
+  "min_height": 64,
+  "max_width": 4096,
+  "max_height": 4096,
+  "require_non_constant_pixels": true,
+  "allow_live_stream": false,
+  "allowed_licenses": [
+    "CC BY 4.0"
+  ],
+  "missing_scene_condition_default": "unknown",
+  "failure_handling": {
+    "forbidden_field": "REFUSE",
+    "live_stream_true": "REFUSE",
+    "unapproved_source_or_license": "REFUSE",
+    "invalid_path_or_traversal": "REFUSE",
+    "missing_or_corrupt_image": "REFUSE",
+    "dimension_or_constant_pixel_violation": "REFUSE",
+    "schema_validation_error": "REVIEW"
+  },
+  "requirement_traceability": [
+    "FR-01",
+    "FR-02",
+    "NFR-03",
+    "NFR-04",
+    "RAI-01",
+    "RAI-04",
+    "RAI-05"
+  ]
+}

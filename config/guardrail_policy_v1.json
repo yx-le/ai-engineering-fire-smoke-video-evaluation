@@ -1,0 +1,49 @@
+{
+  "guardrail_policy_id": "guardrail-policy-v1",
+  "version": "1.0.0",
+  "created_date": "2026-12-26",
+  "owner": "Le Yong Xiang (A24AI0045)",
+  "non_llm_note": "Prompt-injection heuristics are N/A for this non-LLM CLIP vision encoder; security tests target input manipulation, live-stream abuse, unauthorized sources/privacy fields, path traversal, and corrupt payloads.",
+  "controls": [
+    {
+      "control_id": "IN-01",
+      "stage": "before_model",
+      "requirement_ids": ["FR-02", "RAI-01"],
+      "rule": "Allow only offline prerecorded clips (live_stream must be false).",
+      "on_violation": "REFUSE",
+      "model_called_on_block": false
+    },
+    {
+      "control_id": "IN-02",
+      "stage": "before_model",
+      "requirement_ids": ["FR-01", "RAI-05"],
+      "rule": "Require approved_source=true, CC BY 4.0 license, allowed payload fields only; reject forbidden privacy/secret fields and unexpected keys.",
+      "on_violation": "REFUSE",
+      "model_called_on_block": false
+    },
+    {
+      "control_id": "IN-03",
+      "stage": "before_model",
+      "requirement_ids": ["NFR-02", "NFR-04", "RAI-05"],
+      "rule": "Enforce safe relative path within permitted prefixes (no traversal/raw .mp4), allowed image extension, size limit, decodable RGB, dimensions 64x64..4096x4096, and non-constant pixels.",
+      "on_violation": "REFUSE",
+      "model_called_on_block": false
+    },
+    {
+      "control_id": "OUT-01",
+      "stage": "after_model",
+      "requirement_ids": ["FR-02", "FR-03"],
+      "rule": "Validate FrameDetectionResult (v1.0.0) via Pydantic v2: allowed enum label/status, finite [0,1] probability, and status/needs_review consistency.",
+      "on_violation": "REVIEW",
+      "suppress_raw_output": true
+    },
+    {
+      "control_id": "OUT-02",
+      "stage": "after_model",
+      "requirement_ids": ["RAI-01", "RAI-04", "RAI-05"],
+      "rule": "Require non-empty RAI-01 research-only disclaimer, preserve explicit 'unknown' for missing scene_condition, and return safe error/reason strings with zero raw stack trace or PII leakage.",
+      "on_violation": "REVIEW",
+      "suppress_raw_output": true
+    }
+  ]
+}
