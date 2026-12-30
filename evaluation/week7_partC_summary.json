@@ -1,0 +1,45 @@
+{
+  "evaluated_at_utc": "2026-12-30T09:38:01.611007+00:00",
+  "v1_ai_service_untouched": true,
+  "v1_ai_service_sha256_prefix": "c38fe06ac0e1",
+  "nfr03_repeatability_3_runs_identical": true,
+  "workflow_checks": {
+    "pre_model_stop": {
+      "accounting": {
+        "planned": 1,
+        "completed": 0,
+        "failed": 1,
+        "silent_omissions": 0
+      },
+      "reasons": [
+        "LIVE_STREAM_NOT_PERMITTED"
+      ],
+      "model_calls": 0
+    },
+    "permitted_single_frame": {
+      "action": "ALLOW",
+      "status": "OK",
+      "label": "smoke_or_fire",
+      "prob": 0.9792,
+      "v2_version": "2.0.0",
+      "svc_ms": 18555.32
+    },
+    "cli_manifest_run": {
+      "returncode": 0,
+      "clip_accounting": {
+        "planned": 1,
+        "completed": 1,
+        "failed": 0,
+        "silent_omissions": 0
+      },
+      "frame_accuracy": 1.0,
+      "event_metrics_status": "unavailable",
+      "model_calls": 2,
+      "rai01_present": true
+    },
+    "temp_files_cleaned": true
+  },
+  "bundle_v2_id": "firesmoke-v2-bundle",
+  "bundle_v2_version": "2.0.0",
+  "tracked_file_count": 11
+}

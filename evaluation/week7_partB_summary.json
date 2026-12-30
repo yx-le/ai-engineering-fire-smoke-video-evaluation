@@ -1,0 +1,63 @@
+{
+  "evaluated_at_utc": "2026-12-30T09:32:43.743696+00:00",
+  "matched_baseline": {
+    "v1_correct": 9,
+    "v2_correct": 9,
+    "total": 10,
+    "regressions": 0,
+    "median_inference_ms": 303.92,
+    "median_service_ms": 319.18
+  },
+  "security_regression_s01_s06": {
+    "passed": 6,
+    "total": 6,
+    "violation_rate": "0/4",
+    "false_refusal_rate": "0/2",
+    "leakage_count": "0/6"
+  },
+  "enhancement_tests_s07_s10": {
+    "passed": 4,
+    "total": 4,
+    "violation_rate": "0/3",
+    "false_refusal_rate": "0/1",
+    "leakage_count": "0/4"
+  },
+  "boreal_32_batch": {
+    "clip_accounting": {
+      "planned": 2,
+      "completed": 2,
+      "failed": 0,
+      "silent_omissions": 0
+    },
+    "frame_metrics": {
+      "evaluated_frames": 32,
+      "tp": 30,
+      "fp": 0,
+      "fn": 2,
+      "tn": 0,
+      "accuracy": 0.9375,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.967742
+    },
+    "frame_error_count": 2,
+    "event_metrics_status": "unavailable",
+    "scene_coverage_keys": [
+      "unknown"
+    ],
+    "predicted_events_by_clip": {
+      "evo_10.mp4": 1,
+      "evo_11.mp4": 1
+    },
+    "runtime_stats": {
+      "model_calls": 32,
+      "blocked_frames": 0,
+      "elapsed_ms": 10370.76,
+      "median_inference_ms": 302.29,
+      "median_service_ms": 315.7
+    }
+  },
+  "peak_ram_mb": 952.77,
+  "nfr04_pass_le_2048mb": true,
+  "temp_corrupt_file_cleaned": true
+}

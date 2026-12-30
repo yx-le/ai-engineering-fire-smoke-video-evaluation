@@ -1,0 +1,182 @@
+{
+  "summary": {
+    "dataset_id": "boreal_subset_b_32_reviewed",
+    "annotation_level": "clip_level",
+    "policy_id": "temporal-eval-policy-v2",
+    "policy_version": "2.0.0",
+    "clip_accounting": {
+      "planned": 2,
+      "completed": 2,
+      "failed": 0,
+      "silent_omissions": 0
+    },
+    "supported_metrics": [
+      "frame_metrics"
+    ],
+    "unsupported_metrics": [
+      "event_recall",
+      "missed_event_count",
+      "median_detection_delay_ms",
+      "false_alarms_per_hour"
+    ],
+    "research_disclaimer": "Offline student research evaluation only. Not for live fire monitoring, alarms, emergency dispatch, or life-safety decisions (RAI-01)."
+  },
+  "frame_metrics": {
+    "evaluated_frames": 32,
+    "tp": 30,
+    "fp": 0,
+    "fn": 2,
+    "tn": 0,
+    "accuracy": 0.9375,
+    "precision": 1.0,
+    "recall": 0.9375,
+    "f1": 0.967742,
+    "frame_errors": [
+      {
+        "clip_id": "evo_10.mp4",
+        "frame_ref": "data/processed/week3_video/evo_10/evo_10_t008008_f000384.jpg",
+        "timestamp_ms": 8008,
+        "scene_condition": "unknown",
+        "ground_truth": "smoke_or_fire",
+        "predicted_label": "no_smoke",
+        "smoke_probability": 0.3224,
+        "error_type": "false_negative"
+      },
+      {
+        "clip_id": "evo_11.mp4",
+        "frame_ref": "data/processed/week3_video/evo_11/evo_11_t031990_f001534.jpg",
+        "timestamp_ms": 31990,
+        "scene_condition": "unknown",
+        "ground_truth": "smoke_or_fire",
+        "predicted_label": "no_smoke",
+        "smoke_probability": 0.032,
+        "error_type": "false_negative"
+      }
+    ]
+  },
+  "event_metrics": {
+    "status": "unavailable",
+    "reason": "no_event_interval_annotations",
+    "reference_event_count": {
+      "status": "unavailable",
+      "reason": "no_event_interval_annotations"
+    },
+    "matched_event_count": {
+      "status": "unavailable",
+      "reason": "no_event_interval_annotations"
+    },
+    "missed_event_count": {
+      "status": "unavailable",
+      "reason": "no_event_interval_annotations"
+    },
+    "false_alarm_event_count": {
+      "status": "unavailable",
+      "reason": "no_negative_duration_or_event_intervals"
+    },
+    "event_recall": {
+      "status": "unavailable",
+      "reason": "no_event_interval_annotations"
+    },
+    "median_detection_delay_ms": {
+      "status": "unavailable",
+      "reason": "no_event_interval_annotations"
+    },
+    "false_alarms_per_hour": {
+      "status": "unavailable",
+      "reason": "no_negative_duration_or_event_intervals"
+    },
+    "matched_events": [],
+    "missed_event_traces": [],
+    "false_alarm_traces": []
+  },
+  "scene_coverage": {
+    "unknown": {
+      "clip_count": 2,
+      "frame_count": 32,
+      "frame_metrics": {
+        "evaluated_frames": 32,
+        "tp": 30,
+        "fp": 0,
+        "fn": 2,
+        "tn": 0,
+        "accuracy": 0.9375,
+        "precision": 1.0,
+        "recall": 0.9375,
+        "f1": 0.967742,
+        "frame_errors": [
+          {
+            "clip_id": "evo_10.mp4",
+            "frame_ref": "data/processed/week3_video/evo_10/evo_10_t008008_f000384.jpg",
+            "timestamp_ms": 8008,
+            "scene_condition": "unknown",
+            "ground_truth": "smoke_or_fire",
+            "predicted_label": "no_smoke",
+            "smoke_probability": 0.3224,
+            "error_type": "false_negative"
+          },
+          {
+            "clip_id": "evo_11.mp4",
+            "frame_ref": "data/processed/week3_video/evo_11/evo_11_t031990_f001534.jpg",
+            "timestamp_ms": 31990,
+            "scene_condition": "unknown",
+            "ground_truth": "smoke_or_fire",
+            "predicted_label": "no_smoke",
+            "smoke_probability": 0.032,
+            "error_type": "false_negative"
+          }
+        ]
+      }
+    }
+  },
+  "clip_results": [
+    {
+      "clip_id": "evo_10.mp4",
+      "terminal_status": "COMPLETED",
+      "failure_reasons": [],
+      "scene_condition": "unknown",
+      "frame_count": 15,
+      "predicted_events": [
+        {
+          "event_id": "evo_10.mp4:pred:01",
+          "clip_id": "evo_10.mp4",
+          "start_ms": 0,
+          "end_ms": 28007,
+          "frame_count": 14,
+          "max_probability": 0.9931
+        }
+      ]
+    },
+    {
+      "clip_id": "evo_11.mp4",
+      "terminal_status": "COMPLETED",
+      "failure_reasons": [],
+      "scene_condition": "unknown",
+      "frame_count": 17,
+      "predicted_events": [
+        {
+          "event_id": "evo_11.mp4:pred:01",
+          "clip_id": "evo_11.mp4",
+          "start_ms": 0,
+          "end_ms": 30009,
+          "frame_count": 16,
+          "max_probability": 0.9963
+        }
+      ]
+    }
+  ],
+  "runtime_stats": {
+    "model_calls": 32,
+    "blocked_frames": 0,
+    "elapsed_ms": 10370.76,
+    "median_inference_ms": 302.29,
+    "median_service_ms": 315.7
+  },
+  "versions": {
+    "v1_bundle_id": "firesmoke-integration-bundle-v1",
+    "v1_service_version": "1.0.0",
+    "v2_bundle_id": "firesmoke-v2-bundle",
+    "v2_service_version": "2.0.0",
+    "v2_policy_id": "temporal-eval-policy-v2",
+    "v2_policy_version": "2.0.0"
+  }
+}

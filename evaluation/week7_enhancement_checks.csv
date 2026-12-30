@@ -1,0 +1,13 @@
+test_id,requirement_id,fixture_ref,expected_result,actual_result,max_ratio_diff,pass_fail,notes
+T01,FR-03/NFR-01,single_event_delay_2000ms,"tp=3,fp=0,fn=1,tn=2,event_recall=1.0,delay=2000ms","tp=3,fp=0,fn=1,tn=2,event_recall=1.0,delay=2000.0ms",0.0,PASS,Exact count and delay match
+T02,RAI-02/EC-03,multi_event_1_hit_1_miss,"event_recall=0.5,missed=1@(c02,20000-24000)","event_recall=0.5,missed=1@(c02,20000-24000)",0.0,PASS,Missed reference event fully traceable
+T03,RAI-03,neg_30min_1_persistent_fa,"fa_events=1,fa_per_hr=2.0","fa_events=1,fa_per_hr=2.0",0.0,PASS,Exact duration-normalized FA rate
+T04,RAI-03,single_frame_fp_spike,"fa_events=0,fa_per_hr=0.0","fa_events=0,fa_per_hr=0.0",0.0,PASS,Transient 1-frame spike suppressed
+T05,FR-03,gap_4000_merge_vs_10000_split,"merged_events=1,split_events=2","merged_events=1,split_events=2",0.0,PASS,Gap threshold strictly respected
+T06,FR-03/EC-02,clip_level_only_labels,frame=computed;event_metrics=unavailable,frame=computed;event=unavailable,0.0,PASS,Never fabricates unsupported event metrics
+T07,RAI-04/EC-04,blank_scene_condition,scene_coverage['unknown'].frame_count=2,"keys=['unknown'],unknown_frames=2",0.0,PASS,Missing scene preserved explicitly as unknown
+T08,FR-04,two_scene_stratification,"daylight_uav=1.0,haze_uav=0.5","daylight_uav=1.0,haze_uav=0.5",0.0,PASS,Per-scene metrics exact
+T09,FR-01/NFR-02,mixed_valid_invalid_manifest,"planned=3,completed=1,failed=2,silent=0","planned=3,completed=1,failed=2,silent=0",0.0,PASS,Zero silent omissions; all invalid clips terminal FAILED
+T10,IN-04/NFR-02,unordered_timestamps_0_4000_2000,FAILED:INVALID_TIMESTAMP_ORDER,FAILED:INVALID_TIMESTAMP_ORDER,0.0,PASS,Non-monotonic timestamps rejected before event matching
+T11,NFR-05,second_conforming_dataset,"acc=1.0,event_recall=1.0,fa_per_hr=0.0","acc=1.0,event_recall=1.0,fa_per_hr=0.0",0.0,PASS,Second dataset evaluated with zero code edits
+T12,NFR-03,repeatability_3_runs_T02,3/3 byte-identical JSON outputs,3/3 byte-identical,0.0,PASS,Deterministic evaluation confirmed

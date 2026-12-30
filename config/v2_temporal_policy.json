@@ -1,0 +1,65 @@
+{
+  "policy_id": "temporal-eval-policy-v2",
+  "version": "2.0.0",
+  "created_date": "2026-12-30",
+  "owner": "Le Yong Xiang (A24AI0045)",
+  "enhancement_area": "Functionality, Reliability & Explainability (ADR-02 Temporal Event Matcher & Traceable Research Summary)",
+  "rag_agentic_note": "N/A — FireSmoke uses a non-LLM CLIP vision encoder; no external knowledge retrieval or LLM agent loop is required.",
+  "v1_dependency": {
+    "service_module": "src/ai_service.py",
+    "bundle_id": "firesmoke-integration-bundle-v1",
+    "bundle_version": "1.0.0",
+    "model_id": "openai/clip-vit-base-patch32",
+    "revision_sha": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "promoted_config_id": "V2_tiled_2x2_maxpool"
+  },
+  "aggregation": {
+    "min_consecutive_positives": 2,
+    "max_gap_ms": 4500,
+    "event_overlap_tolerance_ms": 0
+  },
+  "validation": {
+    "require_monotonic_timestamps": true,
+    "allow_live_stream": false,
+    "allowed_licenses": [
+      "CC BY 4.0"
+    ],
+    "missing_scene_condition_default": "unknown"
+  },
+  "metric_availability_rules": {
+    "frame_metrics": "Computed when frame-level ground_truth labels ('smoke_or_fire' or 'no_smoke') are present; ratios with zero denominator are marked 'unavailable'.",
+    "event_metrics": "event_recall, missed_event_count, and median_detection_delay_ms are computed ONLY when annotation_level == 'event_intervals' or clips provide reference_events; otherwise marked {'status': 'unavailable', 'reason': 'no_event_interval_annotations'}.",
+    "false_alarms_per_hour": "Computed ONLY when evaluated_duration_ms > 0 AND event/negative interval annotations support unmatched predicted-event counting; otherwise marked {'status': 'unavailable', 'reason': 'no_negative_duration_or_event_intervals'}."
+  },
+  "controls": [
+    {
+      "control_id": "IN-04",
+      "stage": "before_temporal_evaluation",
+      "requirement_ids": ["FR-01", "NFR-02", "RAI-05"],
+      "rule": "Validate clip manifest fields (clip_id, source_dataset, source_license in allowed_licenses, approved_source=true, live_stream=false, non-empty frames) and strictly monotonic integer timestamp_ms >= 0 per clip. Record FAILED clips explicitly with zero silent omissions.",
+      "on_violation": "FAIL_CLIP_EXPLICITLY"
+    },
+    {
+      "control_id": "OUT-03",
+      "stage": "after_temporal_evaluation",
+      "requirement_ids": ["FR-03", "FR-05", "RAI-01", "RAI-02", "RAI-03", "RAI-04"],
+      "rule": "Enforce explicit 'unavailable' markers for unsupported metrics, reconcile 100% of planned/completed/failed clips and reference events, preserve 'unknown' scene labels, and attach mandatory RAI-01 research-only disclaimer.",
+      "on_violation": "SUPPRESS_UNSUPPORTED_CLAIM"
+    }
+  ],
+  "requirement_traceability": [
+    "FR-01",
+    "FR-03",
+    "FR-04",
+    "FR-05",
+    "NFR-01",
+    "NFR-02",
+    "NFR-03",
+    "NFR-05",
+    "RAI-01",
+    "RAI-02",
+    "RAI-03",
+    "RAI-04",
+    "RAI-05"
+  ]
+}

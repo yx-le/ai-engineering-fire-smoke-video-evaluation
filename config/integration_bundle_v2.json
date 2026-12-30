@@ -1,0 +1,64 @@
+{
+  "bundle_id": "firesmoke-v2-bundle",
+  "bundle_version": "2.0.0",
+  "created_date": "2026-12-30",
+  "owner": "Le Yong Xiang (A24AI0045)",
+  "change_reason": "Topic 7 V2 enhancement adding decoupled ADR-02 temporal event matcher, manifest-driven batch evaluator (IN-04/OUT-03), CLI entry point, and traceable research summary while preserving V1 untouched.",
+  "rag_agentic_status": "N/A \u2014 non-LLM CLIP vision encoder; no external knowledge retrieval or LLM agent loop required.",
+  "v1_preserved": {
+    "bundle_id": "firesmoke-integration-bundle-v1",
+    "bundle_version": "1.0.0",
+    "service_module": "src/ai_service.py",
+    "service_sha256": "c38fe06ac0e12d602dace5037d704ab4845b4e90503ffaf88f255308704d7089",
+    "model_id": "openai/clip-vit-base-patch32",
+    "revision_sha": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "promoted_config_id": "V2_tiled_2x2_maxpool"
+  },
+  "v2_enhancement": {
+    "temporal_module": "src/temporal_evaluator.py",
+    "service_module": "src/ai_service_v2.py",
+    "entry_points": [
+      "predict_ai_service_v2",
+      "evaluate_manifest_v2",
+      "run_manifest_file_v2",
+      "CLI --manifest"
+    ],
+    "policy_id": "temporal-eval-policy-v2",
+    "policy_version": "2.0.0",
+    "policy_file": "config/v2_temporal_policy.json",
+    "controls_added": [
+      "IN-04",
+      "OUT-03"
+    ]
+  },
+  "evidence_files": {
+    "partA_checks": "evaluation/week7_enhancement_checks.csv",
+    "partB_results": "evaluation/week7_v2_results.csv",
+    "boreal_32_batch": "evaluation/week7_boreal_batch_summary.json",
+    "partC_summary": "evaluation/week7_partC_summary.json"
+  },
+  "runtime_and_dependencies": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dependencies": {
+      "torch": "2.9.1+cpu",
+      "transformers": "4.52.4",
+      "pydantic": "2.13.0",
+      "Pillow": "11.3.0",
+      "psutil": "6.1.1"
+    }
+  },
+  "file_sha256": {
+    "src/ai_service.py": "c38fe06ac0e12d602dace5037d704ab4845b4e90503ffaf88f255308704d7089",
+    "src/temporal_evaluator.py": "0c23cd122abfebbee51257209753d8ac8da9ca8732f4de3bfd1939ac563cafca",
+    "src/ai_service_v2.py": "ae33d5baf8bf5243eabb7c36e14dd60dcefe2ba886b5deb633cd865033eea1c5",
+    "config/integration_bundle_v1.json": "4dca5c1233a7d49d5397e22ab93924de737ac4e799033f78226f2ad15f4f7a9f",
+    "config/v2_temporal_policy.json": "477b06668914c2c8ad3497b8e039d132da4dde2f3631901ab97d05761c1e8fa0",
+    "evaluation/week5_private_eval.json": "c8a3b67a1c6227bf604475e94ec8975cc16e5d8f112b95f42d69711edb557860",
+    "evaluation/week7_enhancement_checks.csv": "55f421bef35cee9d089cdd9f0bf379b5f702a91b68c60a2ec358afac391eb137",
+    "evaluation/week7_v2_results.csv": "f21fa215b449fed47ef29ce56970ee3697ef2d357419950dabcbd497b0e7289a",
+    "evaluation/week7_boreal_batch_summary.json": "9198e14f206f5115bdea57a4cfc8cf9aa96bf38afe98f3ad637c0815b031929c",
+    "data/pipeline_v1/video/pipeline_manifest.json": "0c49bddb35aa6807b1dc349111b95cee32b47b7e432580959e88cb3f43b35d57",
+    "data/quality_v1/video/frame_manifest_clean.csv": "33c96c469315b5bff4fab013919ae5912276f5d29ec1afce5650c4c0d73ffa8f"
+  }
+}

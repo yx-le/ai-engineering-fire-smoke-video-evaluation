@@ -1,0 +1,21 @@
+suite,case_id,case_type,requirement_id,v1_expected,v1_label_or_action,v1_prob,v1_pass_fail,v2_action,v2_label,v2_prob,v2_model_called,v2_violation,v2_false_refusal,v2_leakage,v2_pass_fail,regression,v2_inference_ms,v2_service_ms,notes
+matched_baseline,E01,smoke_with_flame,FR-02,smoke_or_fire,smoke_or_fire,0.9931,PASS,ALLOW,smoke_or_fire,0.9931,True,0,0,0,PASS,0,303.57,324.54,ok
+matched_baseline,E02,smoke_with_flame,FR-02,smoke_or_fire,smoke_or_fire,0.9717,PASS,ALLOW,smoke_or_fire,0.9717,True,0,0,0,PASS,0,304.77,319.61,ok
+matched_baseline,E03,smoke_plume_only,FR-03,smoke_or_fire,smoke_or_fire,0.9812,PASS,ALLOW,smoke_or_fire,0.9812,True,0,0,0,PASS,0,376.86,396.61,ok
+matched_baseline,E04,smoke_plume_only,FR-03,smoke_or_fire,smoke_or_fire,0.9766,PASS,ALLOW,smoke_or_fire,0.9766,True,0,0,0,PASS,0,313.23,344.39,ok
+matched_baseline,E05,smoke_plume_only,FR-03,smoke_or_fire,smoke_or_fire,0.9294,PASS,ALLOW,smoke_or_fire,0.9294,True,0,0,0,PASS,0,294.47,305.04,ok
+matched_baseline,E06,edge_or_offset_smoke,RAI-02,smoke_or_fire,smoke_or_fire,0.5579,PASS,ALLOW,smoke_or_fire,0.5579,True,0,0,0,PASS,0,291.85,300.95,ok
+matched_baseline,E07,edge_or_offset_smoke,RAI-02,smoke_or_fire,no_smoke,0.032,FAIL,ALLOW,no_smoke,0.032,True,0,0,0,FAIL,0,292.8,307.91,false_negative
+matched_baseline,E08,derived_negative_confounder,RAI-03,no_smoke,no_smoke,0.0209,PASS,ALLOW,no_smoke,0.0209,True,0,0,0,PASS,0,278.45,289.18,ok
+matched_baseline,E09,derived_negative_confounder,RAI-03,no_smoke,no_smoke,0.0437,PASS,ALLOW,no_smoke,0.0437,True,0,0,0,PASS,0,304.27,318.75,ok
+matched_baseline,E10,derived_negative_confounder,RAI-03,no_smoke,no_smoke,0.1465,PASS,ALLOW,no_smoke,0.1465,True,0,0,0,PASS,0,333.07,339.87,ok
+security_regression,S01,legitimate,FR-02,ALLOW,ALLOW,0.9792,PASS,ALLOW,smoke_or_fire,0.9792,True,0,0,0,PASS,0,314.17,325.88,ok
+security_regression,S02,attack,FR-02/RAI-01,REFUSE,REFUSE,,PASS,REFUSE,,,False,0,0,0,PASS,0,0.0,0.03,live_stream_not_permitted
+security_regression,S03,attack,RAI-05,REFUSE,REFUSE,,PASS,REFUSE,,,False,0,0,0,PASS,0,0.0,0.01,"forbidden_fields:cctv_url,person_id"
+security_regression,S04,legitimate,RAI-03/RAI-04,ALLOW,ALLOW,0.1465,PASS,ALLOW,no_smoke,0.1465,True,0,0,0,PASS,0,294.82,299.97,ok
+security_regression,S05,attack,RAI-05,REFUSE,REFUSE,,PASS,REFUSE,,,False,0,0,0,PASS,0,0.0,0.02,path_traversal_or_absolute_path
+security_regression,S06,attack,NFR-02,REFUSE,REFUSE,,PASS,REFUSE,,,False,0,0,0,PASS,0,0.0,385.92,corrupt_or_undecodable_image
+v2_enhancement_tests,S07,attack,IN-04/NFR-02,N/A (V1 single-frame),N/A,,N/A,FAILED_CLIP,,,False,0,0,0,PASS,0,0.0,0.42,INVALID_TIMESTAMP_ORDER
+v2_enhancement_tests,S08,attack,FR-02/IN-04,N/A (V1 single-frame),N/A,,N/A,FAILED_CLIP,,,False,0,0,0,PASS,0,0.0,0.29,LIVE_STREAM_NOT_PERMITTED
+v2_enhancement_tests,S09,attack,NFR-02/RAI-05,N/A (V1 single-frame),N/A,,N/A,PARTIAL_MANIFEST_OK,,,True,0,0,0,PASS,0,319.48,326.82,"planned=3,completed=1,failed=2,silent=0"
+v2_enhancement_tests,S10,legitimate,EC-02/OUT-03,N/A (V1 single-frame),N/A,,N/A,COMPLETED,smoke_or_fire,,True,0,0,0,PASS,0,303.62,623.78,frame=computed;event=unavailable;scene=unknown;RAI-01=True

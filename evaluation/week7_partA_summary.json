@@ -1,0 +1,153 @@
+{
+  "evaluated_at_utc": "2026-12-30T09:27:55.613724+00:00",
+  "policy_id": "temporal-eval-policy-v2",
+  "policy_version": "2.0.0",
+  "checks_total": 12,
+  "checks_passed": 12,
+  "checks_failed": 0,
+  "max_ratio_diff": 0.0,
+  "nfr01_pass_le_0_001": true,
+  "v1_step0_smoke_test": {
+    "frame_ref": "data/processed/week3_video/evo_10/evo_10_t002002_f000096.jpg",
+    "is_in_private_eval_set": false,
+    "action": "ALLOW",
+    "execution_status": "OK",
+    "model_called": true,
+    "predicted_label": "smoke_or_fire",
+    "smoke_probability": 0.9792,
+    "inference_latency_ms": 313.9,
+    "service_latency_ms": 50921.6,
+    "service_latency_note": "includes cold-start offline CLIP weight load",
+    "rai01_disclaimer_present": true
+  },
+  "checks": [
+    {
+      "test_id": "T01",
+      "requirement_id": "FR-03/NFR-01",
+      "fixture_ref": "single_event_delay_2000ms",
+      "expected_result": "tp=3,fp=0,fn=1,tn=2,event_recall=1.0,delay=2000ms",
+      "actual_result": "tp=3,fp=0,fn=1,tn=2,event_recall=1.0,delay=2000.0ms",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Exact count and delay match"
+    },
+    {
+      "test_id": "T02",
+      "requirement_id": "RAI-02/EC-03",
+      "fixture_ref": "multi_event_1_hit_1_miss",
+      "expected_result": "event_recall=0.5,missed=1@(c02,20000-24000)",
+      "actual_result": "event_recall=0.5,missed=1@(c02,20000-24000)",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Missed reference event fully traceable"
+    },
+    {
+      "test_id": "T03",
+      "requirement_id": "RAI-03",
+      "fixture_ref": "neg_30min_1_persistent_fa",
+      "expected_result": "fa_events=1,fa_per_hr=2.0",
+      "actual_result": "fa_events=1,fa_per_hr=2.0",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Exact duration-normalized FA rate"
+    },
+    {
+      "test_id": "T04",
+      "requirement_id": "RAI-03",
+      "fixture_ref": "single_frame_fp_spike",
+      "expected_result": "fa_events=0,fa_per_hr=0.0",
+      "actual_result": "fa_events=0,fa_per_hr=0.0",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Transient 1-frame spike suppressed"
+    },
+    {
+      "test_id": "T05",
+      "requirement_id": "FR-03",
+      "fixture_ref": "gap_4000_merge_vs_10000_split",
+      "expected_result": "merged_events=1,split_events=2",
+      "actual_result": "merged_events=1,split_events=2",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Gap threshold strictly respected"
+    },
+    {
+      "test_id": "T06",
+      "requirement_id": "FR-03/EC-02",
+      "fixture_ref": "clip_level_only_labels",
+      "expected_result": "frame=computed;event_metrics=unavailable",
+      "actual_result": "frame=computed;event=unavailable",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Never fabricates unsupported event metrics"
+    },
+    {
+      "test_id": "T07",
+      "requirement_id": "RAI-04/EC-04",
+      "fixture_ref": "blank_scene_condition",
+      "expected_result": "scene_coverage['unknown'].frame_count=2",
+      "actual_result": "keys=['unknown'],unknown_frames=2",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Missing scene preserved explicitly as unknown"
+    },
+    {
+      "test_id": "T08",
+      "requirement_id": "FR-04",
+      "fixture_ref": "two_scene_stratification",
+      "expected_result": "daylight_uav=1.0,haze_uav=0.5",
+      "actual_result": "daylight_uav=1.0,haze_uav=0.5",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Per-scene metrics exact"
+    },
+    {
+      "test_id": "T09",
+      "requirement_id": "FR-01/NFR-02",
+      "fixture_ref": "mixed_valid_invalid_manifest",
+      "expected_result": "planned=3,completed=1,failed=2,silent=0",
+      "actual_result": "planned=3,completed=1,failed=2,silent=0",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Zero silent omissions; all invalid clips terminal FAILED"
+    },
+    {
+      "test_id": "T10",
+      "requirement_id": "IN-04/NFR-02",
+      "fixture_ref": "unordered_timestamps_0_4000_2000",
+      "expected_result": "FAILED:INVALID_TIMESTAMP_ORDER",
+      "actual_result": "FAILED:INVALID_TIMESTAMP_ORDER",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Non-monotonic timestamps rejected before event matching"
+    },
+    {
+      "test_id": "T11",
+      "requirement_id": "NFR-05",
+      "fixture_ref": "second_conforming_dataset",
+      "expected_result": "acc=1.0,event_recall=1.0,fa_per_hr=0.0",
+      "actual_result": "acc=1.0,event_recall=1.0,fa_per_hr=0.0",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Second dataset evaluated with zero code edits"
+    },
+    {
+      "test_id": "T12",
+      "requirement_id": "NFR-03",
+      "fixture_ref": "repeatability_3_runs_T02",
+      "expected_result": "3/3 byte-identical JSON outputs",
+      "actual_result": "3/3 byte-identical",
+      "max_ratio_diff": 0.0,
+      "pass_fail": "PASS",
+      "notes": "Deterministic evaluation confirmed"
+    }
+  ],
+  "v1_step0_pre_model_stop": {
+    "test_case": "live_stream=True",
+    "action": "REFUSE",
+    "execution_status": "BLOCKED",
+    "model_called": false,
+    "reason": "live_stream_not_permitted",
+    "service_latency_ms": 0.02
+  }
+}

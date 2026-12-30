@@ -2,7 +2,7 @@
 
 > A proposed offline evaluation tool for reviewing how video-based fire and smoke detectors behave across public research clips and difficult scenes.
 
-**Status** — Week 6 AI integration complete (`src/ai_service.py` v1.0.0 binding `openai/clip-vit-base-patch32` with promoted `V2_tiled_2x2_maxpool`, Pydantic v2 validation, and input/output guardrails). Formal system evaluation on independent negative clips and event-level timestamps remains future Topic 8 work.
+**Status** — Week 7 V2 enhancement complete (`src/ai_service_v2.py` v2.0.0 adding decoupled `ADR-02` temporal event matcher, manifest batch evaluator, and CLI on top of untouched V1 `src/ai_service.py` v1.0.0). Formal system evaluation on independent negative clips and event-level timestamps remains future Topic 8 work.
 
 ## Problem Statement
 
@@ -86,6 +86,7 @@ Use a manually checked, video-level split to avoid placing near-identical neighb
 | W4 | Data quality, bias, and governance | [Quality report](docs/week4_data_quality_report.md) | GO WITH CONDITIONS for pipeline integration |
 | W5 | Model selection (Build/Buy/Adopt/Adapt & mini evaluation) | [Model selection decision record](docs/week5_model_selection_decision_record.md) + eval artefacts | Candidate B (`openai/clip-vit-base-patch32`, `MIT`) selected for V1 offline integration; Candidate A alternative; Candidate C rejected |
 | W6 | AI integration (configs, schema, guardrails, security & service) | [Integration report](docs/week6_integration_report.md) + [ai_service.py](src/ai_service.py) + [bundle](config/integration_bundle_v1.json) | Complete: `V2_tiled_2x2_maxpool` promoted (`9/10`, `0` FP); `6/6` schema tests; `6/6` security tests (`0/4` violations, `0/2` false refusals) |
+| W7 | AI enhancement V2 (`ADR-02` temporal matcher, batch evaluator & CLI) | [V2 report](docs/week7_v2_report.md) + [ai_service_v2.py](src/ai_service_v2.py) + [bundle v2](config/integration_bundle_v2.json) | Complete: `12/12` dev checks; `9/10` matched (`0` regressions); `6/6` + `4/4` security/failure; `30/32` Boreal batch (`952.77 MB` RAM) |
 
 ## Week 3 evidence
 
@@ -127,6 +128,14 @@ The [executed notebook](notebooks/week4_quality.ipynb) documents validation and 
 - **Status / limitations:** `9/10` integrated baseline (`0` errors, `0/3` clean-crop FP, `1/2` edge recovered via `E06`), `6/6` schema checks, `6/6` security checks (`0/4` violations, `0/2` false refusals, `0/6` leakage). Not production-ready or safety-certified (`RAI-01`); `E01`–`E10` is reused development evidence without independent negative clips or event-level timestamps.
 - **Next milestone (Showcase / Topic 8):** Build the `ADR-02` temporal matcher and CLI batch evaluator, add independent negative clips and event-level timestamps, and evaluate `2x2` tiling on expanded clips before any formal benchmark claims (Topic 7 RAG/agentic retrieval is `N/A` for this non-LLM vision detector).
 
+## Topic 7 — AI enhancement (V2)
+
+- **Enhancement (`RAG` / LLM Agentic AI = `N/A`):** Decoupled `ADR-02` temporal event matcher, manifest-driven batch evaluator (`IN-04`/`OUT-03`), CLI entry point, and traceable research summary engine built on top of untouched V1 `src/ai_service.py`.
+- **Service & modules:** [src/ai_service_v2.py](src/ai_service_v2.py) (`v2.0.0`, `predict_ai_service_v2`, `evaluate_manifest_v2`, `CLI --manifest`) · [src/temporal_evaluator.py](src/temporal_evaluator.py) · [config/v2_temporal_policy.json](config/v2_temporal_policy.json) · [version bundle v2](config/integration_bundle_v2.json)
+- **Report:** [V2 enhancement report](docs/week7_v2_report.md)
+- **Evidence:** [12 Part A dev checks CSV](evaluation/week7_enhancement_checks.csv) · [20-row V1–V2 results CSV](evaluation/week7_v2_results.csv) · [32-frame Boreal batch JSON](evaluation/week7_boreal_batch_summary.json) · [Notebook](notebooks/week7_ai_enhancement.ipynb)
+- **Status / limitations:** `9/10` matched (`0` regressions), `6/6` V1 security regression + `4/4` V2 failure tests (`0` violations, `0` false refusals, `0` leakage), `30/32` on Boreal Subset B (`1` continuous event per clip, `952.77 MB` peak RAM). Event-level metrics remain explicitly `"unavailable"` until independent negative clips and verified event-interval annotations are added in Topic 8.
+
 ## Repository Structure
 
 ```text
@@ -153,6 +162,7 @@ docs/
   week4_coverage_by_source.png
   week5_model_selection_decision_record.md
   week6_integration_report.md
+  week7_v2_report.md
   group_evidence/
     README.md
     evidence/
@@ -165,6 +175,8 @@ config/
   output_schema_v1.json
   guardrail_policy_v1.json
   integration_bundle_v1.json
+  v2_temporal_policy.json
+  integration_bundle_v2.json
 data/
   .gitkeep
   pipeline_v1/
@@ -184,11 +196,17 @@ src/
   week6_partB_security.py
   week6_partC_integrate.py
   ai_service.py
+  temporal_evaluator.py
+  ai_service_v2.py
+  week7_partA_checks.py
+  week7_partB_eval.py
+  week7_partC_finalize.py
 notebooks/
   week3_pipeline.ipynb
   week4_quality.ipynb
   week5_model_selection.ipynb
   week6_ai_integration.ipynb
+  week7_ai_enhancement.ipynb
   .gitkeep
 evaluation/
   .gitkeep
@@ -203,6 +221,12 @@ evaluation/
   week6_partB_summary.json
   week6_integration_results.csv
   week6_partC_summary.json
+  week7_enhancement_checks.csv
+  week7_partA_summary.json
+  week7_v2_results.csv
+  week7_boreal_batch_summary.json
+  week7_partB_summary.json
+  week7_partC_summary.json
 prompts/
   .gitkeep
 ```
